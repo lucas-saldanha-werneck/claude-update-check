@@ -1,0 +1,13 @@
+{
+  "name": "update-check",
+  "version": "0.1.0",
+  "description": "Answers what is new in a Claude Code version and whether it will break your setup: changelog read against your settings, hooks, mods and scripts.",
+  "author": {
+    "name": "Lucas Saldanha Werneck",
+    "url": "https://github.com/lucas-saldanha-werneck"
+  },
+  "homepage": "https://github.com/lucas-saldanha-werneck/claude-update-check",
+  "repository": "https://github.com/lucas-saldanha-werneck/claude-update-check",
+  "license": "MIT",
+  "keywords": ["skill", "update", "changelog", "upgrade", "compatibility"]
+}

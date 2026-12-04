@@ -1,0 +1,34 @@
+{
+  "claude_binary": "claude",
+  "update_command": "claude update",
+  "answer": {
+    "language": "English",
+    "headings": ["May break here", "Improves things for us", "Does not affect us"]
+  },
+  "script_dirs": [
+    "~/bin",
+    "~/scripts"
+  ],
+  "settings_files": [
+    "~/.claude/settings.json"
+  ],
+  "test_max_load": 20,
+  "checks": [
+    {
+      "name": "status line reads context %",
+      "files": ["~/.claude/statusline.sh"],
+      "regex": "used_percentage|remaining_percentage",
+      "keywords": "used_percentage|remaining_percentage|status line"
+    },
+    {
+      "name": "my repos' CI validates plugins",
+      "files": ["~/code/*/.github/workflows/*.yml"],
+      "regex": "plugin validate",
+      "keywords": "plugin validate|bin/"
+    },
+    {
+      "name": "Remote Control",
+      "keywords": "Remote Control"
+    }
+  ]
+}

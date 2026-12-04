@@ -1,0 +1,40 @@
+name: test
+on: [push, pull_request]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']  # 3.9 (Apple's python3) runs in the macos job
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      # pinned: a new Claude Code release must not change the result without a commit here
+      - run: npm i -g @anthropic-ai/claude-code@2.1.322
+      - run: claude plugin validate .
+      # the skill must register in a headless session (no login is needed to see the init event), and --test
+      # must install a real release into a temporary folder and run it
+      - run: python -m unittest discover -s tests -v
+        env:
+          UPDATE_CHECK_LOAD: '1'
+          UPDATE_CHECK_SANDBOX: '1'
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm i -g @anthropic-ai/claude-code@2.1.322
+      - run: /usr/bin/python3 --version
+      # Apple's own python3 (3.9 at the time of writing); also runs the sandbox test with codesign on the new binary
+      - run: /usr/bin/python3 -m unittest discover -s tests -v
+        env:
+          UPDATE_CHECK_LOAD: '1'
+          UPDATE_CHECK_SANDBOX: '1'
