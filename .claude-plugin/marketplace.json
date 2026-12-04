@@ -1,0 +1,15 @@
+{
+  "name": "update-check",
+  "description": "A Claude Code skill that checks a new Claude Code version against your setup.",
+  "owner": {
+    "name": "Lucas Saldanha Werneck",
+    "url": "https://github.com/lucas-saldanha-werneck"
+  },
+  "plugins": [
+    {
+      "name": "update-check",
+      "source": "./",
+      "description": "Answers what is new in a Claude Code version and whether it will break your setup: changelog read against your settings, hooks, mods and scripts."
+    }
+  ]
+}
