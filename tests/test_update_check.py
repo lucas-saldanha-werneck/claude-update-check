@@ -311,6 +311,12 @@ class DebugLogTests(unittest.TestCase):
         self.assertIn("A brand new failure", report)
         self.assertIn("mods only in the new version: gamma@m", report)
 
+    def test_request_ids_do_not_count_as_differences(self):
+        a = uc.parse_debug("2026-12-03T13:02:43.949Z [ERROR] API error x-client-request-id=6c3f0a1e-5b2d-4e8f-9a7c-1d2e3f4a5b6c (call)\n")
+        b = uc.parse_debug("2026-12-03T13:02:44.949Z [ERROR] API error x-client-request-id=0d9e8c7b-6a5f-4e3d-8c2b-1a0f9e8d7c6b (call)\n")
+        report = "\n".join(uc.compare_debug(a, b))
+        self.assertNotIn("only in", report)
+
 
 def run_script(args, env_extra=None, cwd=None):
     env = dict(os.environ)

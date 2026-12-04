@@ -667,7 +667,12 @@ def parse_debug(text):
     return result
 
 
+UUID_RE = re.compile(r"\b[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}\b")
+
+
 def normalize_message(msg):
+    """Makes two runs comparable: ids and numbers that change on every run are masked."""
+    msg = UUID_RE.sub("UUID", msg)
     return re.sub(r"\d+", "N", msg)[:160]
 
 

@@ -186,6 +186,6 @@ once against a real npm install (`UPDATE_CHECK_SANDBOX=1`).
 - The scans are text matches: a keyword can match an unrelated sentence, and a flag held in a
   variable or built at run time is not seen. That is why Claude reads the line and the local file
   before it calls something a risk, and says what it could not check.
-- Tested on macOS and Linux with Python 3.9 to 3.13. Not tested on Windows.
+- CI runs it on Linux (Python 3.10, 3.13) and macOS (Python 3.9). Not tested on Windows.
 - `--test` needs a login to make its model calls. Without one the calls fail on both sides and the
   report says so.
