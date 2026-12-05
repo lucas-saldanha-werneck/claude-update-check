@@ -1,6 +1,6 @@
 ---
 name: update-check
-description: 'Answers "what is new in Claude Code version X, and will it break our setup?" the same way every time. Runs a script that reads the installed and latest versions, cuts the changelog between them, scans your own settings, hooks, mods, scripts that call `claude -p` and plugins for what each changelog line touches, can install the new version in a temporary folder to compare a headless run, and then answers in three groups: may break here, improves things for us, does not affect us. It never updates Claude Code by itself. Use when the user types "/update-check", says "saiu versão nova do Claude", "o que tem na versão X do Claude", "teremos problemas com a versão nova?", "vale atualizar o Claude?", "what is new in Claude Code 2.1.x", "should I update Claude Code?" or "will the new version break anything?".'
+description: 'Answers "what is new in Claude Code version X, and will it break our setup?" the same way every time. Runs a script that reads the installed and latest versions, cuts the changelog between them, scans your own settings, hooks, mods, scripts that call `claude -p` and plugins for what each changelog line touches, can install the new version in a temporary folder to compare a headless run, and then answers in four groups: may break here, improves things for us, other news worth knowing, does not affect us. It never updates Claude Code by itself. Use when the user types "/update-check", says "saiu versão nova do Claude", "o que tem na versão X do Claude", "teremos problemas com a versão nova?", "vale atualizar o Claude?", "what is new in Claude Code 2.1.x", "should I update Claude Code?", "will the new version break anything?" or "alguma outra vantagem ou novidade?".'
 argument-hint: "[version | latest | stable] [--test]"
 version: "0.1.0"
 metadata:
@@ -8,7 +8,7 @@ metadata:
   tags: [claude-code, update, changelog, upgrade, compatibility]
 ---
 
-# /update-check: read the changelog against this machine, then answer in three groups.
+# /update-check: read the changelog against this machine, then answer in four groups.
 
 ## Purpose
 
@@ -38,16 +38,18 @@ Say what changed in Claude Code between the installed version and a newer one, a
    - `WEAK`: lines that mention a topic from the config or about mods, with no local file evidence.
    - `SCANNED`: what was covered. A `NOTE:` line is a gap (a folder or file that was not found, an invalid regex, a missing config).
    - `SANDBOX TEST`: skipped, or the result of installing the target in a temporary folder and comparing a headless run with the installed version.
-   - `HOW TO ANSWER`: the language, the three group headings and the update command, taken from the user's config.
+   - `OTHER LINES`: every changelog line with no local match (other IDEs and operating systems are already left out). This is where the third group comes from.
+   - `HOW TO ANSWER`: the language, the four group headings and the update command, taken from the user's config.
 
 3. Decide each local hit by reading the changelog line and the local evidence together. Open the file at the `file:line` when the line says something changed in a value, a format, a flag or a default that the code reads. Do not guess from the line alone.
    - May break: the line changes, removes, tightens or renames something the evidence shows is used (a value the script reads now means something else, a flag is refused, a check now fails, a warning becomes an error). State the `file:line`, what the code does there, and what the changelog line changes.
    - Improves things for us: a fix or addition for something the user uses, with nothing to adapt.
-   - Does not affect us: every other line. Give one line with the count from the header. Do not list them.
+   - Other news worth knowing: read every line under `OTHER LINES` and pick the fixes and new features this user would notice or use: things they run (terminal sessions, background sessions and subagents, Remote Control from the phone, skills, plugins, mods, `/loop`, `/code-review`, Code Mode, voice dictation in their language), memory or speed on their machine, and visible changes to how Claude Code looks or behaves (new marks, keys, prompts). One short line each, in plain words, grouped as fixes then new features. Leave out what only matters to organizations, cloud or self-hosted runners, other providers, computer use or other editors, unless the user uses it. This group answers "anything else?" before the user has to ask.
+   - Does not affect us: every other line. Give one line with the count of what is left. Do not list them.
    - A hit whose line is about something else than the evidence (for example a keyword matched in an unrelated sentence) goes to "does not affect us", counted, with no comment.
    - When you cannot tell, put it in the first group and write "unsure" and what you would need to look at.
 
-4. Answer in the language and with the group headings printed under `HOW TO ANSWER`. Keep it short: first the verdict in one sentence (safe to update, safe with one adjustment, or risky and why), then the three groups, then what was not tested and why. Always cover in that last part: the sandbox test (not run, and why), the weak lines you did not open, every `NOTE:` from `SCANNED`, and that the changelog describes intent, not every side effect.
+4. Answer in the language and with the group headings printed under `HOW TO ANSWER`. Keep it short: first the verdict in one sentence (safe to update, safe with one adjustment, or risky and why), then the four groups, then what was not tested and why. Always cover in that last part: the sandbox test (not run, and why), the weak lines you did not open, every `NOTE:` from `SCANNED`, and that the changelog describes intent, not every side effect.
 
 5. Updating: say how to update only by offering the update command printed under `HOW TO ANSWER`. Run it only after the user says yes in a message of their own. Never run an update, `npm i -g`, or `claude update` on your own, and never replace the installed binary.
 

@@ -24,7 +24,7 @@ import sys
 import tempfile
 import urllib.request
 
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.2.0"
 CHANGELOG_URL = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 NPM_PACKAGE = "@anthropic-ai/claude-code"
 ANTHROPIC_TEAM_ID = "Q6L2SF6YDW"  # Apple Developer team that signs the macOS binary
@@ -52,7 +52,7 @@ WATCH_FLAGS = [
     "--effort", "--max-budget-usd", "--bare",
 ]
 
-DEFAULT_HEADINGS = ["May break here", "Improves things for us", "Does not affect us"]
+DEFAULT_HEADINGS = ["May break here", "Improves things for us", "Other news worth knowing", "Does not affect us"]
 
 
 # ---------------------------------------------------------------------------- helpers
@@ -793,6 +793,17 @@ def clip(text, n):
     return text if len(text) <= n else text[: n - 1] + "…"
 
 
+def answer_headings(h):
+    """Four answer headings. A config with the three headings of 0.1.0 gets the default third one inserted."""
+    if not isinstance(h, list) or not all(isinstance(x, str) and x.strip() for x in h):
+        return list(DEFAULT_HEADINGS)
+    if len(h) == 4:
+        return list(h)
+    if len(h) == 3:
+        return [h[0], h[1], DEFAULT_HEADINGS[2], h[2]]
+    return list(DEFAULT_HEADINGS)
+
+
 def render(ctx):
     out = []
     add = out.append
@@ -833,6 +844,13 @@ def render(ctx):
     if len(weak) > ctx["max_hits"]:
         add(f"(+{len(weak) - ctx['max_hits']} more weak lines not shown)")
     add("")
+    rest = ctx.get("rest") or []
+    add(f"== OTHER LINES ({len(rest)}): no local match; pick the ones worth knowing for this user ==")
+    if not rest:
+        add("none")
+    for ln in rest:
+        add(f"[{ln.version}] {clip(ln.text, 300)}")
+    add("")
     add("== SCANNED ==")
     for s in ctx["summary"]:
         add(f"- {s}")
@@ -848,9 +866,10 @@ def render(ctx):
     add("== HOW TO ANSWER ==")
     answer = ctx["cfg"].get("answer") if isinstance(ctx["cfg"].get("answer"), dict) else {}
     language = answer.get("language") or "the language the user wrote in"
-    headings = answer.get("headings") if isinstance(answer.get("headings"), list) and len(answer.get("headings")) == 3 else DEFAULT_HEADINGS
+    headings = answer_headings(answer.get("headings"))
     add(f"Language: {language}")
-    add(f"Three groups, in this order: 1) {headings[0]}  2) {headings[1]}  3) {headings[2]} (one line with the count, no list)")
+    add(f"Four groups, in this order: 1) {headings[0]}  2) {headings[1]}  3) {headings[2]} (from OTHER LINES: only what this user would use)  "
+        f"4) {headings[3]} (one line with the count, no list)")
     add("Then: what was not tested and why.")
     upd = ctx["cfg"].get("update_command")
     add(f"Update command (only offer it; run it only after the user says yes): {upd}" if upd
@@ -947,6 +966,8 @@ def main(argv=None):
     ctx.update(sections=sections, entries=listed, total=len(all_lines), n_ignored=len(all_lines) - len(lines),
                n_strong=sum(1 for e in listed if e.strong), n_weak=sum(1 for e in listed if not e.strong))
     ctx["n_rest"] = len(lines) - len(listed)
+    matched = {e.line.key for e in listed}
+    ctx["rest"] = [ln for ln in lines if ln.key not in matched]
 
     if args.test:
         max_load = args.max_load if args.max_load is not None else float(cfg.get("test_max_load") or DEFAULT_MAX_LOAD)
