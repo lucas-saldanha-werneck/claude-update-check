@@ -7,7 +7,7 @@
 A Claude Code skill that answers "what is new in the latest Claude Code, and will it break my setup?"
 the same way every time. A script reads the changelog between your installed version and the new one
 and matches every line against what you actually use. Claude reads the report and answers in three
-groups: may break here, improves things for us, does not affect us.
+groups: may break here, improves things for us, other news worth knowing, does not affect us.
 
 Claude Code ships often and the changelog has about 200 lines per release, most of them about
 things you never touch. Reading it by hand each time is slow, and asking a model to "check the
@@ -132,7 +132,7 @@ everywhere.
 |---|---|
 | `claude_binary` | The Claude Code you run (default `claude`). Use the path when the binary lives somewhere fixed. |
 | `update_command` | Printed at the end of the report; Claude only offers it and runs it after you say yes. |
-| `answer` | `language` and three `headings` Claude uses in its answer. |
+| `answer` | `language` and four `headings` Claude uses in its answer (three still work: the default third heading is added). |
 | `script_dirs` | Folders with scripts that call `claude -p` (also globs). |
 | `settings_files` | Settings files to read (default `~/.claude/settings.json`). |
 | `plugin_dirs` | Extra plugin folders (globs) to look at for `bin/`, besides the installed ones. |

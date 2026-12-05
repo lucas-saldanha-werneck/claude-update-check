@@ -3,7 +3,7 @@
   "update_command": "claude update",
   "answer": {
     "language": "English",
-    "headings": ["May break here", "Improves things for us", "Does not affect us"]
+    "headings": ["May break here", "Improves things for us", "Other news worth knowing", "Does not affect us"]
   },
   "script_dirs": [
     "~/bin",

@@ -370,7 +370,13 @@ class EndToEndTests(unittest.TestCase):
         self.assertIn("alpha@m (1 file)", out)                      # plugin with bin/
         self.assertIn("scripts that call `claude -p` with `--resume`", out)
         self.assertIn("Language: Portuguese", out)
-        self.assertIn("1) pode quebrar  2) melhora  3) nao afeta", out)
+        # a 0.1.0 config with three headings gets the default third heading inserted
+        self.assertIn("1) pode quebrar  2) melhora  3) Other news worth knowing (from OTHER LINES", out)
+        self.assertIn("4) nao afeta (one line with the count", out)
+        self.assertIn("== OTHER LINES (", out)
+        other = out.split("== OTHER LINES (", 1)[1].split("== SCANNED ==", 1)[0]
+        self.assertNotIn("status line of the plan tab", other)      # ignored IDE lines stay out
+        self.assertNotIn("used_percentage", other)                  # matched lines are not repeated
         self.assertIn("Update command (only offer it; run it only after the user says yes): my-update-command", out)
         self.assertIn("not run (pass --test", out)
         self.assertNotIn("Fixed the `Stop` hook not running", out)  # 2.1.335 itself is not in the range
@@ -417,6 +423,18 @@ class SandboxSmokeTest(unittest.TestCase):
             self.assertIn("full-settings call with the installed version", out)
             self.assertIn("full-settings call with the new version", out)
 
+
+
+class AnswerHeadingsTest(unittest.TestCase):
+    def test_four_headings_kept(self):
+        self.assertEqual(uc.answer_headings(["a", "b", "c", "d"]), ["a", "b", "c", "d"])
+
+    def test_three_headings_get_default_third(self):
+        self.assertEqual(uc.answer_headings(["a", "b", "d"]), ["a", "b", uc.DEFAULT_HEADINGS[2], "d"])
+
+    def test_bad_value_gives_defaults(self):
+        self.assertEqual(uc.answer_headings(None), uc.DEFAULT_HEADINGS)
+        self.assertEqual(uc.answer_headings(["a", ""]), uc.DEFAULT_HEADINGS)
 
 if __name__ == "__main__":
     unittest.main()
