@@ -24,7 +24,7 @@ import sys
 import tempfile
 import urllib.request
 
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = "0.3.0"
 CHANGELOG_URL = "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
 NPM_PACKAGE = "@anthropic-ai/claude-code"
 ANTHROPIC_TEAM_ID = "Q6L2SF6YDW"  # Apple Developer team that signs the macOS binary
