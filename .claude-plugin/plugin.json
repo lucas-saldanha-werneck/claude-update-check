@@ -1,6 +1,6 @@
 {
   "name": "update-check",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Answers what is new in a Claude Code version and whether it will break your setup: changelog read against your settings, hooks, mods and scripts.",
   "author": {
     "name": "Lucas Saldanha Werneck",
