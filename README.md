@@ -3,6 +3,7 @@
 [![CI](https://github.com/lucas-saldanha-werneck/claude-update-check/actions/workflows/test.yml/badge.svg)](https://github.com/lucas-saldanha-werneck/claude-update-check/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/lucas-saldanha-werneck/claude-update-check)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-blue)](CHANGELOG.md)
+[![plugin score](https://img.shields.io/badge/plugin%20score-95.0%20A-brightgreen)](https://github.com/NVIDIA/SkillEvaluator)
 
 A Claude Code skill that answers "what is new in the latest Claude Code, and will it break my setup?"
 the same way every time. A script reads the changelog between your installed version and the new one
